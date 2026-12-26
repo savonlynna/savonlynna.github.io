@@ -7,7 +7,8 @@ export const GH = "https://github.com/savonlynna";
 export const projects = [
   {
     id: "whatsapp-crm",
-    repo: "svlynna_whatsapp-crm-automation",
+    dir: "svlynna_whatsapp-crm-automation",
+    repo: "whatsapp-crm-automation",
     name: "AI WhatsApp CRM",
     outcome: "Every WhatsApp lead scored, answered and routed to the right person.",
     color: { band: "#0F6B4F", mark: "#E2A03F", tint: "#E3EFE7" },
@@ -61,7 +62,8 @@ export const projects = [
   },
   {
     id: "knowledge-assistant",
-    repo: "svlynna_agentic-rag-assistant",
+    dir: "svlynna_agentic-rag-assistant",
+    repo: "agentic-rag-assistant",
     name: "Company Knowledge Assistant",
     outcome: "Answers from your own documents, with every claim cited.",
     color: { band: "#1F2A44", mark: "#F4D35E", tint: "#E9ECF3" },
@@ -117,7 +119,8 @@ export const projects = [
   },
   {
     id: "lesson-arcade",
-    repo: "svlynna_ai-learning-games",
+    dir: "svlynna_ai-learning-games",
+    repo: "ai-learning-games",
     name: "Lesson Arcade",
     outcome: "Any lesson becomes four classroom games, a worksheet and flashcards.",
     color: { band: "#3354D1", mark: "#F7C948", tint: "#E7ECFB" },
@@ -170,7 +173,8 @@ export const projects = [
   },
   {
     id: "competitor-watch",
-    repo: "svlynna_web-monitor-rpa",
+    dir: "svlynna_web-monitor-rpa",
+    repo: "web-monitor-rpa",
     name: "Competitor Watch",
     outcome: "Competitor price, stock and policy changes, ranked by what matters.",
     color: { band: "#17202B", mark: "#F5C518", tint: "#F4EFD9" },
@@ -210,9 +214,9 @@ export const projects = [
       ["Deployment", "Docker Compose; desktop demo in Electron"],
     ],
     safety: [
-      "Senders are verified: page checks present a shared token, the collector signs every request, and signatures older than 5 minutes are refused.",
+      "Senders are verified: page checks present a shared token, and the collector signs every request.",
       "The model never does arithmetic. Claude extracts prices; the percentage change and routing are computed in code.",
-      "Built not to lose or repeat alerts: duplicates within 24 hours are dropped, and the collector saves its snapshot only after n8n accepts the events.",
+      "Built not to lose or repeat alerts: duplicates within 24 hours are dropped, and failed deliveries are retried.",
       "The RPA collector uses your own signed-in browser; use it only where a site's terms allow automated access.",
     ],
     verified: [
@@ -226,7 +230,8 @@ export const projects = [
   },
   {
     id: "ci-triage",
-    repo: "svlynna_devops-ai-agent",
+    dir: "svlynna_devops-ai-agent",
+    repo: "devops-ai-agent",
     name: "CI Triage",
     outcome: "Every failed build explained on the pull request: CI's fault or the code's.",
     color: { band: "#18233A", mark: "#C8392B", tint: "#F8E9E6" },

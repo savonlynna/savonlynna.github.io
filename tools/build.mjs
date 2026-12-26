@@ -20,7 +20,7 @@ for (const p of projects) {
   const dir = join(ROOT, "assets", p.id);
   mkdirSync(dir, { recursive: true });
   for (const [file] of p.shots) {
-    const src = join(UPWORK, p.repo, "screenshots", file);
+    const src = join(UPWORK, p.dir, "screenshots", file);
     if (!existsSync(src)) throw new Error(`missing screenshot ${src}`);
     copyFileSync(src, join(dir, file));
   }
@@ -161,10 +161,10 @@ function flow(p) {
 function pdfHtml(p, idx) {
   const img = (f) => `../assets/${p.id}/${f}`;
   const foot = (n) =>
-    `<footer><span>svlynna</span><span>${esc(p.name)}</span><span>github.com/savonlynna</span><span>${n} / 3</span></footer>`;
+    `<footer><span>svlynna</span><span>${esc(p.name)}</span><span>github.com/savonlynna</span><span>${n} / 2</span></footer>`;
   const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
   const grid = p.shots
-    .slice(1)
+    .slice(1, 3)
     .map(([f, c]) => `<figure><img src="${img(f)}" alt=""><figcaption>${esc(c)}</figcaption></figure>`)
     .join("");
 
@@ -198,7 +198,8 @@ dt{font-weight:700;display:inline}
 dt::after{content:". "}
 dd{display:inline;margin:0}
 .top{padding-top:14mm}
-.flow{background:var(--tint);padding:6mm 5mm 5mm;margin:1mm 0 8mm}
+.flow{background:var(--tint);padding:5mm 5mm 4.5mm;margin:1mm 0 6mm}
+.gap{margin-top:7mm}
 .steps{display:flex;align-items:stretch}
 .step{flex:1;background:#fff;border:.3mm solid var(--band);border-top:1.4mm solid var(--band);padding:2.4mm 2.6mm;min-width:0}
 .step b{display:block;font:600 10.5pt/1.15 var(--head)}
@@ -214,12 +215,12 @@ dd{display:inline;margin:0}
 .shots figure{margin:0}
 .shots img{display:block;width:100%;border:.3mm solid #B9C1C9}
 .shots figcaption{font-size:8.2pt;color:var(--muted);margin-top:1.8mm}
-table{width:100%;border-collapse:collapse;margin:0 0 7mm}
+table{width:100%;border-collapse:collapse;margin:0 0 5mm}
 td{padding:1.8mm 0;border-top:.25mm solid var(--rule);vertical-align:top}
 td:first-child{width:38mm;font-weight:700}
 ul{margin:0 0 5mm;padding-left:4.2mm}
 li{margin:0 0 1.6mm}
-.links{position:absolute;left:16mm;right:16mm;bottom:20mm;background:var(--tint);border-top:1.4mm solid var(--band);padding:4.5mm 5mm}
+.links{position:absolute;left:16mm;right:16mm;bottom:15mm;background:var(--tint);border-top:1.4mm solid var(--band);padding:4.5mm 5mm}
 .links p{margin:0 0 1.5mm}
 .links a{color:var(--band);font-weight:600;text-decoration:none;word-break:break-all}
 .links .label{display:inline-block;width:34mm;color:var(--muted)}
@@ -229,7 +230,6 @@ footer{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-co
 
 <section class="page">
   <div class="band">
-    <p class="kicker">svlynna portfolio project ${idx + 1} of ${projects.length}</p>
     <h1>${esc(p.name)}</h1>
     <p class="outcome">${esc(p.outcome)}</p>
   </div>
@@ -255,35 +255,17 @@ footer{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-co
     <h2>How it works</h2>
     ${flow(p)}
     <div class="shots">${grid}</div>
-  </div>
-  ${foot(2)}
-</section>
-
-<section class="page">
-  <div class="in top">
-    <h2>Technical detail</h2>
+    <h2 class="gap">Technical detail</h2>
     <table>${p.stack.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
-    <div class="cols" style="margin-top:0">
-      <div>
-        <h3>Safety and reliability</h3>
-        <ul>${li(p.safety)}</ul>
-      </div>
-      <div>
-        <h3>What I verified</h3>
-        <ul>${li(p.verified)}</ul>
-        <h3>Not yet run</h3>
-        <ul>${li(p.notYet)}</ul>
-      </div>
-    </div>
-    <h3>Open source</h3>
-    <p>${esc(p.credits)}</p>
+    <h3>Safety and reliability</h3>
+    <ul>${li(p.safety)}</ul>
   </div>
   <div class="links">
     <p><span class="label">Windows demo</span><a href="${dlUrl(p)}">${esc(`github.com/savonlynna/${p.repo}/releases`)}</a></p>
     <p><span class="label">Source code</span><a href="${repoUrl(p)}">${esc(`github.com/savonlynna/${p.repo}`)}</a></p>
     <p><span class="label">All projects</span><a href="${SITE}">savonlynna.github.io</a></p>
   </div>
-  ${foot(3)}
+  ${foot(2)}
 </section>
 
 </body></html>
