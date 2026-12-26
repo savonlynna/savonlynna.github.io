@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svlynna: AI automation and software projects</title>
+<meta name="description" content="Five working projects by svlynna: AI WhatsApp CRM, a cited knowledge assistant, AI classroom games, competitor monitoring with RPA, and CI failure triage. Each has a Windows demo.">
+<style>
+:root{--paper:#F2F4F5;--ink:#16202A;--muted:#56616D;--rule:#D6DBE0;--head:"Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;--body:"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid #2557B6;outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{padding:64px 0 40px}
+.mark{font:600 clamp(56px,9vw,112px)/.9 var(--head);font-stretch:condensed;font-variation-settings:"wdth" 75;letter-spacing:-.01em;margin:0}
+.intro{max-width:58ch;font-size:20px;line-height:1.5;margin:22px 0 0;color:var(--ink)}
+.intro + .intro{font-size:17px;color:var(--muted);margin-top:10px}
+.rail{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.rail a{display:block;text-decoration:none;background:#fff;border:1px solid var(--rule);border-top:6px solid var(--band)}
+.rail img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.rail span{display:block;padding:9px 11px 11px;font:600 16px/1.25 var(--head)}
+.rail a:hover span{text-decoration:underline}
+.project{background:var(--tint);border-top:8px solid var(--band);padding:64px 0}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.count{margin:0 0 6px;color:var(--muted);font-size:15px}
+h2{font:600 clamp(34px,4vw,46px)/1.05 var(--head);margin:0}
+.outcome{font-size:21px;line-height:1.4;margin:14px 0 22px;max-width:30ch}
+dl{margin:0 0 26px}
+dl div{padding:10px 0;border-top:1px solid rgba(22,32,42,.14)}
+dt{font-weight:600}
+dd{margin:2px 0 0;color:#36414C}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--band);color:var(--band);background:transparent;text-decoration:none;font-weight:600;font-size:16px;border-radius:3px}
+.btn:hover{background:rgba(255,255,255,.6)}
+.btn.primary{background:var(--band);color:#fff}
+.btn.primary:hover{filter:brightness(1.15)}
+.fine{font-size:14px;color:var(--muted);margin:12px 0 0;max-width:46ch}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid rgba(22,32,42,.25);box-shadow:12px 12px 0 var(--mark)}
+figcaption{font-size:14px;color:var(--muted);margin-top:20px}
+footer{padding:48px 0 64px;color:var(--muted);font-size:15px}
+footer p{max-width:70ch;margin:0 0 8px}
+@media (max-width:900px){
+  .rail{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px}
+  .grid{grid-template-columns:1fr;gap:32px}
+  figure{order:-1}
+  figure img{box-shadow:8px 8px 0 var(--mark)}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1 class="mark">svlynna</h1>
+  <p class="intro">I build AI automations, assistants and the software around them: workflows in n8n, chatbots and agents on Claude, CI and DevOps tooling, and desktop apps.</p>
+  <p class="intro">Here are five working projects. Each one has a Windows demo you can run offline on sample data, the full source code and a PDF with the technical detail.</p>
+  <ul class="rail">
+      <li><a href="#whatsapp-crm" style="--band:#0F6B4F;--mark:#E2A03F">
+        <img src="assets/whatsapp-crm/2-automation-run.png" alt="" loading="lazy" width="320" height="200">
+        <span>AI WhatsApp CRM</span></a></li>
+      <li><a href="#knowledge-assistant" style="--band:#1F2A44;--mark:#F4D35E">
+        <img src="assets/knowledge-assistant/3-source-sheet.png" alt="" loading="lazy" width="320" height="200">
+        <span>Company Knowledge Assistant</span></a></li>
+      <li><a href="#lesson-arcade" style="--band:#3354D1;--mark:#F7C948">
+        <img src="assets/lesson-arcade/4-pick-a-game.png" alt="" loading="lazy" width="320" height="200">
+        <span>Lesson Arcade</span></a></li>
+      <li><a href="#competitor-watch" style="--band:#17202B;--mark:#F5C518">
+        <img src="assets/competitor-watch/1-overview.png" alt="" loading="lazy" width="320" height="200">
+        <span>Competitor Watch</span></a></li>
+      <li><a href="#ci-triage" style="--band:#18233A;--mark:#C8392B">
+        <img src="assets/ci-triage/1-failed-runs-code-problem.png" alt="" loading="lazy" width="320" height="200">
+        <span>CI Triage</span></a></li>
+  </ul>
+</header>
+<main>
+  <section id="whatsapp-crm" class="project" style="--band:#0F6B4F;--mark:#E2A03F;--tint:#E3EFE7">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="count">Project 1 of 5</p>
+        <h2>AI WhatsApp CRM</h2>
+        <p class="outcome">Every WhatsApp lead scored, answered and routed to the right person.</p>
+        <dl>
+          <div><dt>Lead scoring</dt><dd>Each message is rated hot, warm or cold, tagged booking, pricing, support or complaint, and summarised in one line.</dd></div><div><dt>Instant replies</dt><dd>Simple questions are answered in the customer&#39;s language. Prices, dates, complaints and refunds go to a person.</dd></div><div><dt>Web form to WhatsApp</dt><dd>A new website lead gets a welcome message within seconds.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/savonlynna/svlynna_whatsapp-crm-automation/releases/latest/download/svlynna-WhatsApp-CRM-Demo-1.0.0.exe">Download the Windows demo</a>
+          <a class="btn" href="https://github.com/savonlynna/svlynna_whatsapp-crm-automation">View the code</a>
+          <a class="btn" href="pdf/svlynna_whatsapp-crm-automation.pdf">Read the PDF</a>
+        </div>
+        <p class="fine">107 MB, runs offline on sample data. Not code-signed: if Windows asks, choose More info, then Run anyway.</p>
+      </div>
+      <figure>
+        <img src="assets/whatsapp-crm/2-automation-run.png" alt="A test lead travelling through the n8n workflow" loading="lazy" width="1400" height="875">
+        <figcaption>A test lead travelling through the n8n workflow</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="knowledge-assistant" class="project" style="--band:#1F2A44;--mark:#F4D35E;--tint:#E9ECF3">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="count">Project 2 of 5</p>
+        <h2>Company Knowledge Assistant</h2>
+        <p class="outcome">Answers from your own documents, with every claim cited.</p>
+        <dl>
+          <div><dt>Answers you can check</dt><dd>Each claim has a numbered citation that opens the exact document, section and passage.</dd></div><div><dt>Says &quot;not found&quot;</dt><dd>A guardrail turns away off-topic questions, and a grader checks the passages are really relevant.</dd></div><div><dt>Retries vague questions</dt><dd>If the first search misses, the assistant rewrites the question and searches again.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/savonlynna/svlynna_agentic-rag-assistant/releases/latest/download/svlynna-Knowledge-Assistant-Demo-1.0.0.exe">Download the Windows demo</a>
+          <a class="btn" href="https://github.com/savonlynna/svlynna_agentic-rag-assistant">View the code</a>
+          <a class="btn" href="pdf/svlynna_agentic-rag-assistant.pdf">Read the PDF</a>
+        </div>
+        <p class="fine">107 MB, runs offline on sample data. Not code-signed: if Windows asks, choose More info, then Run anyway.</p>
+      </div>
+      <figure>
+        <img src="assets/knowledge-assistant/3-source-sheet.png" alt="A cited answer with the source passage open" loading="lazy" width="1400" height="875">
+        <figcaption>A cited answer with the source passage open</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="lesson-arcade" class="project" style="--band:#3354D1;--mark:#F7C948;--tint:#E7ECFB">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="count">Project 3 of 5</p>
+        <h2>Lesson Arcade</h2>
+        <p class="outcome">Any lesson becomes four classroom games, a worksheet and flashcards.</p>
+        <dl>
+          <div><dt>Four games</dt><dd>Quiz Race, Myth or Fact, Match-up and Sequence, sized for a projector and playable on laptops.</dd></div><div><dt>Teacher review first</dt><dd>Every question, choice, myth and step can be edited before the class sees it.</dd></div><div><dt>What to reteach</dt><dd>After each round: the items the class missed, with the right answers.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/savonlynna/svlynna_ai-learning-games/releases/latest/download/svlynna-Lesson-Arcade-Demo-1.0.0.exe">Download the Windows demo</a>
+          <a class="btn" href="https://github.com/savonlynna/svlynna_ai-learning-games">View the code</a>
+          <a class="btn" href="pdf/svlynna_ai-learning-games.pdf">Read the PDF</a>
+        </div>
+        <p class="fine">138 MB, runs offline on sample data. Not code-signed: if Windows asks, choose More info, then Run anyway.</p>
+      </div>
+      <figure>
+        <img src="assets/lesson-arcade/4-pick-a-game.png" alt="Four games made from a Grade 6 photosynthesis lesson" loading="lazy" width="1400" height="875">
+        <figcaption>Four games made from a Grade 6 photosynthesis lesson</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="competitor-watch" class="project" style="--band:#17202B;--mark:#F5C518;--tint:#F4EFD9">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="count">Project 4 of 5</p>
+        <h2>Competitor Watch</h2>
+        <p class="outcome">Competitor price, stock and policy changes, ranked by what matters.</p>
+        <dl>
+          <div><dt>Whole-market watches</dt><dd>Product pages, policy and deals pages, and marketplace search results.</dd></div><div><dt>AI triage</dt><dd>Price cut, out of stock, new product, policy change, noise and more, with a 1 to 5 rating and a next step.</dd></div><div><dt>Routing</dt><dd>Every change to a Google Sheet; 3 and up to Slack; 4 and up to the manager by email.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/savonlynna/svlynna_web-monitor-rpa/releases/latest/download/svlynna-Competitor-Watch-Demo-1.0.0.exe">Download the Windows demo</a>
+          <a class="btn" href="https://github.com/savonlynna/svlynna_web-monitor-rpa">View the code</a>
+          <a class="btn" href="pdf/svlynna_web-monitor-rpa.pdf">Read the PDF</a>
+        </div>
+        <p class="fine">107 MB, runs offline on sample data. Not code-signed: if Windows asks, choose More info, then Run anyway.</p>
+      </div>
+      <figure>
+        <img src="assets/competitor-watch/1-overview.png" alt="The week&#39;s biggest price move and what needs a decision" loading="lazy" width="1400" height="875">
+        <figcaption>The week&#39;s biggest price move and what needs a decision</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="ci-triage" class="project" style="--band:#18233A;--mark:#C8392B;--tint:#F8E9E6">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="count">Project 5 of 5</p>
+        <h2>CI Triage</h2>
+        <p class="outcome">Every failed build explained on the pull request: CI&#39;s fault or the code&#39;s.</p>
+        <dl>
+          <div><dt>CI or code?</dt><dd>A verdict backed by history: if the same commit passed elsewhere, it was CI&#39;s fault.</dd></div><div><dt>Proof from the log</dt><dd>Quoted evidence lines, each checked against the real log.</dd></div><div><dt>Eight categories</dt><dd>Code change, flaky test, dependency, runner or network, config, permissions, timeout, unclear.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/savonlynna/svlynna_devops-ai-agent/releases/latest/download/svlynna-CI-Triage-Desk-Demo-1.0.0.exe">Download the Windows demo</a>
+          <a class="btn" href="https://github.com/savonlynna/svlynna_devops-ai-agent">View the code</a>
+          <a class="btn" href="pdf/svlynna_devops-ai-agent.pdf">Read the PDF</a>
+        </div>
+        <p class="fine">107 MB, runs offline on sample data. Not code-signed: if Windows asks, choose More info, then Run anyway.</p>
+      </div>
+      <figure>
+        <img src="assets/ci-triage/1-failed-runs-code-problem.png" alt="A failed test run triaged as a code problem, evidence highlighted" loading="lazy" width="1400" height="875">
+        <figcaption>A failed test run triaged as a code problem, evidence highlighted</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>These are portfolio builds: working software shown on sample data, not client work. Each project builds on an open-source base and credits it.</p>
+  <p>Source code: <a href="https://github.com/savonlynna">github.com/savonlynna</a></p>
+</footer>
+</body>
+</html>
