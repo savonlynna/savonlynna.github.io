@@ -158,10 +158,10 @@ function flow(p) {
   return `<div class="flow"><div class="steps">${steps}</div><div class="down" aria-hidden="true"></div><div class="outs">${outs}</div></div>`;
 }
 
-function pdfHtml(p, idx) {
+function pdfHtml(p, idx, footFn) {
   const img = (f) => `../assets/${p.id}/${f}`;
-  const foot = (n) =>
-    `<footer><span>svlynna</span><span>${esc(p.name)}</span><span>github.com/savonlynna</span><span>${n} / 2</span></footer>`;
+  const foot = footFn ||
+    ((n) => `<footer><span>svlynna</span><span>${esc(p.name)}</span><span>github.com/savonlynna</span><span>${n} / 2</span></footer>`);
   const li = (arr) => arr.map((x) => `<li>${esc(x)}</li>`).join("");
   const grid = p.shots
     .slice(1, 3)
@@ -274,4 +274,53 @@ footer{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-co
 
 mkdirSync(join(ROOT, ".build"), { recursive: true });
 projects.forEach((p, i) => writeFileSync(join(ROOT, ".build", `${p.repo}.html`), pdfHtml(p, i)));
+
+// one PDF with all five projects: a contents page, then two pages each, no name in the text
+function combinedHtml() {
+  const total = 1 + projects.length * 2;
+  const first = pdfHtml(projects[0], 0);
+  const css = first.slice(first.indexOf("<style>") + 7, first.indexOf("</style>"));
+  const body = (html) => html.slice(html.indexOf("<body>") + 6, html.indexOf("</body>"));
+  const parts = projects.map((p, i) => {
+    const start = 2 + i * 2;
+    const html = pdfHtml(p, i, (n) => `<footer><span>${esc(p.name)}</span><span>${start + n - 1} / ${total}</span></footer>`);
+    return `<div style="--band:${p.color.band};--mark:${p.color.mark};--tint:${p.color.tint}">${body(html)}</div>`;
+  });
+  const rows = projects
+    .map((p, i) => `
+      <a class="row" href="#p${i}" style="--band:${p.color.band};--mark:${p.color.mark};--tint:${p.color.tint}">
+        <span class="no">${i + 1}</span>
+        <span class="txt"><b>${esc(p.name)}</b><span>${esc(p.outcome)}</span>
+        <em>${esc(p.stack.find(([k]) => k === "AI")?.[1].replace(/ \(claude-haiku-5-5\)/, "") || "")}${p.flow.steps.some(([t]) => t === "n8n") ? ", n8n" : ""}</em></span>
+        <span class="pg">page ${2 + i * 2}</span>
+      </a>`)
+    .join("");
+  const cover = `
+<section class="page cover" style="--band:#16202A;--mark:#16202A;--tint:#F2F4F5">
+  <div class="in top">
+    <h1 class="ct">AI automation and software projects</h1>
+    <p class="lead">Five working projects. Each one has a Windows demo that runs offline on sample data, and its full source code is public.</p>
+    <div class="toc">${rows}
+    </div>
+    <p class="note">These are portfolio builds: working software shown on sample data, not client work. Each project builds on an open-source base.</p>
+  </div>
+  <footer><span>Contents</span><span>1 / ${total}</span></footer>
+</section>`;
+  const extra = `
+.cover h1.ct{font:600 30pt/1.05 var(--head);margin:6mm 0 5mm;color:#16202A;max-width:150mm}
+.cover .lead{font-size:12pt;line-height:1.45;max-width:150mm;margin:0 0 12mm}
+.toc .row{display:grid;grid-template-columns:14mm 1fr 18mm;gap:4mm;align-items:start;padding:5mm 4mm 5mm 0;border-top:.3mm solid var(--rule);text-decoration:none;color:inherit;background:linear-gradient(90deg,var(--tint) 0,var(--tint) 100%) no-repeat 0 0/2.2mm 100%}
+.toc .row:last-child{border-bottom:.3mm solid var(--rule)}
+.toc .no{font:600 22pt/1 var(--head);color:var(--band);text-align:center}
+.toc b{display:block;font:600 14pt/1.15 var(--head);color:var(--band)}
+.toc .txt span{display:block;font-size:10pt;margin-top:1mm}
+.toc em{display:block;font-style:normal;font-size:8.4pt;color:var(--muted);margin-top:1.2mm}
+.toc .pg{font-size:8.6pt;color:var(--muted);text-align:right;padding-top:1mm}
+.toc .row{border-left:2.2mm solid var(--band);padding-left:4mm;background:none}
+.cover .note{margin-top:10mm}
+`;
+  const anchored = parts.map((h, i) => h.replace('<section class="page">', `<section class="page" id="p${i}">`));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI automation and software projects</title><style>${css}${extra}</style></head><body>${cover}${anchored.join("")}</body></html>`;
+}
+writeFileSync(join(ROOT, ".build", "ai-automation-projects.html"), combinedHtml());
 console.log(`built index.html, ${UPWORK}\\index.html and ${projects.length} PDF sources`);
